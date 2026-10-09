@@ -178,14 +178,14 @@ export function MicButton({ text, onTextUpdate, className = "" }: MicButtonProps
         disabled={!supported}
         aria-label={listening ? "Stop voice input" : "Start voice input"}
         aria-pressed={listening}
-        className={`!p-2 text-xl min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center ${listening ? "text-red-500 bg-red-500/10 animate-pulse" : "text-slate-400"}`}
+        className={`!p-2 text-xl min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center ${listening ? "text-danger bg-danger/10 animate-pulse" : "text-muted"}`}
         onClick={toggleMic}
         title={!supported ? "Voice input works in Chrome or Edge" : listening ? "Click the mic again to stop" : "Voice Input"}
       >
         {listening ? "🔴" : "🎤"}
       </Button>
       {errorMsg && (
-        <div aria-live="polite" className="absolute right-0 top-full mt-1 text-xs text-red-400 p-1.5 bg-slate-800 rounded shadow-lg z-10 whitespace-nowrap">
+        <div aria-live="polite" className="absolute right-0 top-full mt-1 text-xs text-danger p-1.5 bg-surface border border-border rounded shadow-sm z-10 whitespace-nowrap">
           {errorMsg}
         </div>
       )}
