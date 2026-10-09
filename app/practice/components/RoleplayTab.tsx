@@ -29,19 +29,22 @@ export function RoleplayTab() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <div className="flex gap-2 overflow-x-auto snap-x scrollbar-none md:flex-wrap pb-2">
+        <label htmlFor="scenario-select" className="text-sm font-semibold text-foreground">
+          Scenario
+        </label>
+        <select
+          id="scenario-select"
+          value={scenarioId}
+          onChange={(e) => setScenarioId(e.target.value as ScenarioId)}
+          className="w-full p-3 rounded-xl bg-surface border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all appearance-none"
+        >
           {scenarioConfigs.map((sc) => (
-            <Button
-              key={sc.id}
-              variant={scenarioId === sc.id ? "primary" : "outline"}
-              onClick={() => setScenarioId(sc.id)}
-              className="text-xs min-h-[44px] sm:min-h-0 sm:py-1.5 px-3 shrink-0 whitespace-nowrap snap-start"
-            >
+            <option key={sc.id} value={sc.id}>
               {sc.title}
-            </Button>
+            </option>
           ))}
-        </div>
-        <p className="text-sm text-slate-400">
+        </select>
+        <p className="text-sm text-muted">
           {scenarioConfigs.find((s) => s.id === scenarioId)?.subtitle}
         </p>
       </div>
@@ -139,32 +142,32 @@ function RoleplayInner({ scenarioId }: { scenarioId: ScenarioId }) {
 
   return (
     <>
-      <Card className="flex flex-col h-[70vh] sm:h-[600px]">
+      <Card className="flex flex-col h-[60dvh] sm:h-[600px] border-none shadow-sm p-0 sm:p-0 overflow-hidden bg-surface">
         {/* Header Row */}
-        <div className="flex justify-between items-center pb-3 mb-3 border-b border-slate-800">
-          <h3 className="font-semibold text-slate-200">{activeScenario.title}</h3>
-          <Button variant="secondary" className="px-3 py-1.5 text-xs min-h-[44px] sm:min-h-0" onClick={generateReport} disabled={reportLoading || messages.length < 2}>
+        <div className="flex justify-between items-center p-4 border-b border-border bg-sidebar">
+          <h3 className="font-semibold text-foreground">{activeScenario.title}</h3>
+          <Button variant="secondary" className="px-3 py-1.5 text-xs min-h-[44px] sm:min-h-[36px]" onClick={generateReport} disabled={reportLoading || messages.length < 2}>
             {reportLoading ? "Analyzing..." : "End & Grade"}
           </Button>
         </div>
 
         {/* Messages Area */}
-        <div className="flex-1 overflow-y-auto space-y-4 pr-2 mb-4 scrollbar-none">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-none">
           {messages.map((m, index) => (
             <div key={m.id} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
-              <div className={`max-w-[85%] rounded-2xl p-3 sm:p-4 ${m.role === "user" ? "bg-purple-600 text-white" : "bg-slate-800 text-slate-100"}`}>
+              <div className={`max-w-[85%] rounded-2xl p-3 sm:p-4 ${m.role === "user" ? "bg-primary text-white" : "bg-sidebar text-foreground"}`}>
                 <p className="whitespace-pre-wrap text-sm sm:text-base">{m.text}</p>
               </div>
               {m.role === "assistant" && m.correction && (
                 <div className="mt-2 ml-2 max-w-[85%] text-xs space-y-1">
                   {shouldShowCorrection(m.correction, messages, index) && (
-                    <p className="text-slate-400">Grammar: <span className="text-slate-200">{m.correction}</span></p>
+                    <p className="text-muted">Grammar: <span className="text-danger font-medium">{m.correction}</span></p>
                   )}
                   {m.naturalAlternative && (
-                    <p className="text-slate-400">Better: <span className="text-green-400">{m.naturalAlternative}</span></p>
+                    <p className="text-muted">Better: <span className="text-accent font-medium">{m.naturalAlternative}</span></p>
                   )}
                   {m.feedback && (
-                    <p className="text-purple-400 italic">&quot;{m.feedback}&quot;</p>
+                    <p className="text-primary italic">&quot;{m.feedback}&quot;</p>
                   )}
                 </div>
               )}
@@ -172,7 +175,7 @@ function RoleplayInner({ scenarioId }: { scenarioId: ScenarioId }) {
           ))}
           {loading && (
             <div className="flex items-start">
-              <div className="bg-slate-800 text-slate-400 rounded-2xl p-3 max-w-[85%] text-sm">Typing...</div>
+              <div className="bg-sidebar text-muted rounded-2xl p-3 max-w-[85%] text-sm">Typing...</div>
             </div>
           )}
           <div ref={chatEndRef} />
@@ -180,22 +183,22 @@ function RoleplayInner({ scenarioId }: { scenarioId: ScenarioId }) {
 
         {/* Suggestions Row */}
         {activeScenario.chips.length > 0 && messages[messages.length - 1]?.role === "assistant" && (
-          <div className="flex gap-2 overflow-x-auto snap-x scrollbar-none pb-2 mb-2">
+          <div className="flex gap-2 overflow-x-auto snap-x scrollbar-none px-4 pb-2">
             {activeScenario.chips.map((chip, i) => (
-              <Button key={i} variant="outline" className="text-xs min-h-[44px] sm:min-h-0 sm:py-1 shrink-0 snap-start" onClick={() => sendMessage(chip)}>{chip}</Button>
+              <Button key={i} variant="outline" className="text-xs min-h-[44px] sm:min-h-[36px] sm:py-1 shrink-0 snap-start" onClick={() => sendMessage(chip)}>{chip}</Button>
             ))}
           </div>
         )}
 
         {/* Input Row */}
-        <div className="pt-2 border-t border-slate-800 mt-auto">
+        <div className="p-4 border-t border-border bg-sidebar/50">
           <Textarea
             aria-label="Type your reply"
             maxLength={1000}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type your reply..."
-            className="min-h-[4rem]"
+            className="min-h-[4rem] text-base border-border bg-surface"
             rows={2}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
@@ -204,14 +207,14 @@ function RoleplayInner({ scenarioId }: { scenarioId: ScenarioId }) {
               }
             }}
           />
-          <div className="flex justify-between items-center mt-2">
+          <div className="flex justify-between items-center mt-3">
             <div className="relative flex-1">
-              {error && <p className="text-red-400 text-xs">{error}</p>}
+              {error && <p className="text-danger text-xs">{error}</p>}
             </div>
-            <div className="flex gap-2">
+            <div className="flex items-center gap-2">
               <MicButton text={input} onTextUpdate={setInput} />
               <Button
-                className="px-4 py-2 text-sm min-h-[44px] min-w-[70px] sm:min-h-0 sm:min-w-0"
+                className="px-4 py-2 text-sm min-h-[44px] min-w-[70px]"
                 onClick={() => sendMessage()}
                 disabled={loading || !input.trim()}
               >
@@ -223,22 +226,22 @@ function RoleplayInner({ scenarioId }: { scenarioId: ScenarioId }) {
       </Card>
 
       {report && (
-        <Card className="space-y-4">
+        <Card className="space-y-4 border-none shadow-sm bg-surface">
           <div className="flex items-center gap-3">
-            <h3 className="text-xl font-bold">Feedback Report</h3>
+            <h3 className="text-xl font-bold text-foreground">Feedback Report</h3>
             <Badge variant="primary">Score: {report.toneScore}/10</Badge>
           </div>
-          <p className="text-slate-300">{report.overallFeedback}</p>
+          <p className="text-foreground">{report.overallFeedback}</p>
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="bg-slate-900/50 p-4 rounded-xl border border-slate-800">
-              <h4 className="text-sm font-semibold text-red-400 mb-2">Areas to Improve:</h4>
-              <ul className="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <div className="bg-sidebar p-4 rounded-xl border border-border">
+              <h4 className="text-sm font-semibold text-danger mb-2">Areas to Improve:</h4>
+              <ul className="list-disc list-inside text-sm text-muted space-y-1">
                 {report.mistakesSummary.map((m, i) => <li key={i}>{m}</li>)}
               </ul>
             </div>
-            <div className="bg-slate-900/50 p-4 rounded-xl border border-slate-800">
-              <h4 className="text-sm font-semibold text-green-400 mb-2">Better Phrases to Use:</h4>
-              <ul className="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <div className="bg-sidebar p-4 rounded-xl border border-border">
+              <h4 className="text-sm font-semibold text-accent mb-2">Better Phrases to Use:</h4>
+              <ul className="list-disc list-inside text-sm text-muted space-y-1">
                 {report.betterPhrases.map((m, i) => <li key={i}>{m}</li>)}
               </ul>
             </div>

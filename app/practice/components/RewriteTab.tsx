@@ -47,12 +47,20 @@ export function RewriteTab() {
   }
 
 
-  if (!isLoaded) return <div className="animate-pulse h-32 bg-slate-800 rounded-xl"></div>;
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopy() {
+    await navigator.clipboard.writeText(result);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  if (!isLoaded) return <div className="animate-pulse h-32 bg-sidebar rounded-xl"></div>;
   if (!userId) {
     return (
-      <Card className="text-center py-12">
-        <h2 className="text-xl font-semibold mb-2 text-slate-200">Sign in to use Rewrite AI</h2>
-        <p className="text-slate-400 mb-6">Create an account to quickly rewrite your text professionally.</p>
+      <Card className="text-center py-12 border-none shadow-none bg-transparent">
+        <h2 className="text-xl font-semibold mb-2 text-foreground">Sign in to use Rewrite</h2>
+        <p className="text-muted mb-6">Create an account to quickly rewrite your text professionally.</p>
         <SignInButton mode="modal">
           <Button variant="primary">Sign In</Button>
         </SignInButton>
@@ -62,7 +70,7 @@ export function RewriteTab() {
 
   return (
     <div className="space-y-6">
-      <Card>
+      <Card className="border-none shadow-sm">
         <div className="space-y-4">
           <div className="relative">
             <Textarea
@@ -71,45 +79,49 @@ export function RewriteTab() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Type or speak a sentence to rewrite..."
-              className="h-32 pr-12"
+              className="h-32 pr-12 pb-8 text-base border-border"
             />
-              <MicButton text={text} onTextUpdate={setText} className="absolute right-2 top-2" />
+            <MicButton text={text} onTextUpdate={setText} className="absolute right-2 top-2" />
+            <div className="absolute right-3 bottom-2 text-xs text-muted">
+              {text.length}/1000
+            </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
-            <div className="flex w-full sm:w-auto bg-slate-950 p-1 rounded-lg border border-slate-800">
+          <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+            <div className="flex w-full sm:w-auto bg-sidebar p-1 rounded-lg border border-border">
               {tones.map((t) => (
-                <Button
+                <button
                   key={t.value}
-                  variant={tone === t.value ? "secondary" : "ghost"}
                   onClick={() => setTone(t.value)}
-                  className="flex-1 sm:flex-none text-xs min-h-[44px] sm:min-h-0 sm:py-1.5 px-3 rounded-md transition-colors"
+                  className={`flex-1 sm:flex-none text-sm min-h-[44px] sm:min-h-[36px] px-6 rounded-md transition-colors ${
+                    tone === t.value ? "bg-surface shadow-sm text-foreground font-medium" : "text-muted hover:text-foreground"
+                  }`}
                 >
                   {t.label}
-                </Button>
+                </button>
               ))}
             </div>
-            <Button onClick={rewriteTone} disabled={loading || !text.trim()} className="w-full sm:w-auto min-h-[44px] sm:min-h-0">
+            <Button onClick={rewriteTone} disabled={loading || !text.trim()} className="w-full sm:w-auto min-h-[44px]">
               {loading ? "Rewriting..." : "Rewrite"}
             </Button>
           </div>
-          {error && <p className="text-red-400 text-sm">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
         </div>
       </Card>
 
       {result && (
-        <Card>
-          <div className="space-y-2">
+        <Card className="bg-primary-soft border-none shadow-none">
+          <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <h3 className="text-sm font-semibold text-slate-400">Rewritten Text:</h3>
+              <h3 className="text-sm font-semibold text-primary">Rewritten Text</h3>
               <Button 
                 variant="ghost" 
-                className="text-xs min-h-[44px] sm:min-h-0 sm:py-1"
-                onClick={() => navigator.clipboard.writeText(result)}
+                className="text-xs min-h-[36px] px-3 text-primary hover:text-primary-hover hover:bg-primary/10"
+                onClick={handleCopy}
               >
-                Copy
+                {copied ? "Copied!" : "Copy"}
               </Button>
             </div>
-            <p className="text-lg text-slate-100 whitespace-pre-wrap">{result}</p>
+            <p className="text-lg text-foreground whitespace-pre-wrap">{result}</p>
           </div>
         </Card>
       )}
