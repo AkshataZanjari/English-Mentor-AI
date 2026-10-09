@@ -32,18 +32,23 @@ export function RoleplayTab() {
         <label htmlFor="scenario-select" className="text-sm font-semibold text-foreground">
           Scenario
         </label>
-        <select
-          id="scenario-select"
-          value={scenarioId}
-          onChange={(e) => setScenarioId(e.target.value as ScenarioId)}
-          className="w-full p-3 rounded-xl bg-surface border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all appearance-none"
-        >
-          {scenarioConfigs.map((sc) => (
-            <option key={sc.id} value={sc.id}>
-              {sc.title}
-            </option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            id="scenario-select"
+            value={scenarioId}
+            onChange={(e) => setScenarioId(e.target.value as ScenarioId)}
+            className="w-full p-3 pr-10 rounded-xl bg-surface border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all appearance-none cursor-pointer"
+          >
+            {scenarioConfigs.map((sc) => (
+              <option key={sc.id} value={sc.id}>
+                {sc.title}
+              </option>
+            ))}
+          </select>
+          <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-muted">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
         <p className="text-sm text-muted">
           {scenarioConfigs.find((s) => s.id === scenarioId)?.subtitle}
         </p>
