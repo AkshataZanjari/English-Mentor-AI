@@ -14,6 +14,6 @@ export async function POST() {
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("Sync user error:", err);
-    return NextResponse.json({ error: "Failed to sync user" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to sync user", details: err instanceof Error ? err.message : String(err) }, { status: 500 });
   }
 }
