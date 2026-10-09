@@ -77,41 +77,41 @@ async function DashboardContent() {
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-        <Card className="text-center py-4 sm:py-6">
-          <p className="text-sm font-semibold text-slate-400 mb-1 uppercase tracking-wider">Avg Score</p>
-          <p className="text-4xl font-bold text-purple-400">{avgScore}</p>
+        <Card className="text-center py-4 sm:py-6 bg-primary-soft border-primary/20 shadow-none">
+          <p className="text-sm font-semibold text-primary mb-1 uppercase tracking-wider">Avg Score</p>
+          <p className="text-4xl font-bold text-foreground">{avgScore}</p>
         </Card>
-        <Card className="text-center py-4 sm:py-6">
-          <p className="text-sm font-semibold text-slate-400 mb-1 uppercase tracking-wider">Current Streak</p>
-          <p className="text-4xl font-bold text-orange-400">{activeStreak} <span className="text-lg text-slate-500">Days</span></p>
+        <Card className="text-center py-4 sm:py-6 bg-warning/10 border-warning/20 shadow-none">
+          <p className="text-sm font-semibold text-warning mb-1 uppercase tracking-wider">Current Streak</p>
+          <p className="text-4xl font-bold text-foreground">{activeStreak} <span className="text-lg text-muted font-normal">Days</span></p>
         </Card>
-        <Card className="text-center py-4 sm:py-6">
-          <p className="text-sm font-semibold text-slate-400 mb-1 uppercase tracking-wider">Total Checks</p>
-          <p className="text-4xl font-bold text-emerald-400">{totalChecks}</p>
+        <Card className="text-center py-4 sm:py-6 bg-accent/10 border-accent/20 shadow-none">
+          <p className="text-sm font-semibold text-accent mb-1 uppercase tracking-wider">Total Checks</p>
+          <p className="text-4xl font-bold text-foreground">{totalChecks}</p>
         </Card>
       </div>
 
-      <Card>
-        <h2 className="text-xl font-semibold mb-4 sm:mb-6">Grammar Score Trend</h2>
+      <Card className="border-none shadow-sm">
+        <h2 className="text-xl font-semibold mb-4 sm:mb-6 text-foreground">Grammar Score Trend</h2>
         {chartData.length > 0 ? (
           <div className="h-[300px] w-full">
             <ProgressChart data={chartData} />
           </div>
         ) : (
-          <div className="min-h-[300px] flex items-center justify-center text-slate-400">
+          <div className="min-h-[300px] flex items-center justify-center text-muted">
             Complete a few grammar checks to see your progress.
           </div>
         )}
       </Card>
 
-      <Card>
-        <h2 className="text-xl font-semibold mb-4 sm:mb-6">Recent History</h2>
+      <Card className="border-none shadow-sm">
+        <h2 className="text-xl font-semibold mb-4 sm:mb-6 text-foreground">Recent History</h2>
         <div className="space-y-3">
           {historyRecords.slice(0, 10).map((h) => (
-            <div key={h.id} className="bg-slate-950/50 p-3 sm:p-4 rounded-xl flex items-center justify-between border border-slate-800 gap-2">
-              <div className="flex-1 min-w-0 pr-2">
-                <p className="font-medium text-slate-200 break-words">{h.originalText}</p>
-                <p className="text-xs text-slate-500 mt-1">
+            <div key={h.id} className="bg-surface p-3 sm:p-4 rounded-xl flex items-center justify-between border border-border gap-2 overflow-hidden">
+              <div className="flex-1 min-w-0 pr-2 overflow-hidden">
+                <p className="font-medium text-foreground truncate">{h.originalText}</p>
+                <p className="text-xs text-muted mt-1">
                   {new Date(h.createdAt).toLocaleDateString()}
                 </p>
               </div>
@@ -121,7 +121,7 @@ async function DashboardContent() {
             </div>
           ))}
           {historyRecords.length === 0 && (
-            <p className="text-slate-500 text-center py-4">
+            <p className="text-muted text-center py-4">
               No history yet. Go to the Check tab to get started!
             </p>
           )}

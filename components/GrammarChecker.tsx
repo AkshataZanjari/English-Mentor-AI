@@ -79,39 +79,43 @@ export default function GrammarChecker() {
     }
   }
 
-  if (!isLoaded) return <div className="animate-pulse h-32 bg-slate-800 rounded-xl"></div>;
-  if (!userId || sessionExpired) {
-    return (
-      <Card className="text-center py-12">
-        <h2 className="text-xl font-semibold mb-2 text-slate-200">Sign in to check your grammar and track your progress</h2>
-        <p className="text-slate-400 mb-6">Create an account to improve your English skills.</p>
-        <SignInButton mode="modal">
-          <Button variant="primary">Sign In</Button>
-        </SignInButton>
-      </Card>
-    );
-  }
-
   return (
     <div className="space-y-6">
-      <Card>
+      {!isLoaded ? (
+        <div className="animate-pulse h-32 bg-sidebar rounded-xl"></div>
+      ) : (!userId || sessionExpired) ? (
+        <div className="bg-surface border border-border p-6 rounded-xl shadow-sm text-center mb-6">
+          <h2 className="text-xl font-bold text-foreground mb-2">Lexo</h2>
+          <p className="text-muted mb-6">Write and speak English with confidence.</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center text-sm text-foreground mb-6">
+            <div className="flex items-center gap-2 justify-center"><span className="text-accent">✓</span> Instant corrections</div>
+            <div className="flex items-center gap-2 justify-center"><span className="text-accent">✓</span> Explanations of the rule</div>
+            <div className="flex items-center gap-2 justify-center"><span className="text-accent">✓</span> Progress tracking</div>
+          </div>
+          <SignInButton mode="modal">
+            <Button variant="primary">Sign up</Button>
+          </SignInButton>
+        </div>
+      ) : null}
+
+      <Card className="border-none shadow-sm">
         <div className="space-y-4">
           <Textarea
             aria-label="Sentence to check"
             value={sentence}
             onChange={(e) => setSentence(e.target.value)}
             placeholder="Type any English sentence..."
-            className="h-24 sm:h-32 min-h-[6rem]"
+            className="h-24 sm:h-32 min-h-[6rem] text-base border-border"
             maxLength={1000}
           />
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-            <span className="text-xs text-slate-500 w-full sm:w-auto text-right sm:text-left">{sentence.length}/1000</span>
-            <Button onClick={checkGrammar} disabled={loading || !sentence.trim()} className="w-full sm:w-auto disabled:opacity-70 disabled:text-slate-300">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <span className="text-xs text-muted w-full sm:w-auto text-right sm:text-left">{sentence.length}/1000</span>
+            <Button onClick={checkGrammar} disabled={loading || !sentence.trim()} className="w-full sm:w-auto disabled:opacity-70 disabled:text-muted min-h-[44px]">
               {loading ? "Checking..." : "Check Grammar"}
             </Button>
           </div>
           {error && (
-            <p className="text-red-400 text-sm" role="alert">{error}</p>
+            <p className="text-danger text-sm" role="alert">{error}</p>
           )}
         </div>
       </Card>
@@ -121,7 +125,7 @@ export default function GrammarChecker() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <Card className="space-y-4">
+          <Card className="space-y-4 border-none shadow-sm bg-surface">
             <div className="flex items-center gap-3 flex-wrap">
               <Badge variant={result.isCorrect ? "success" : "error"} className="text-sm px-3 py-1">
                 {result.isCorrect ? "✓ Correct" : "✗ Needs Work"}
@@ -136,14 +140,14 @@ export default function GrammarChecker() {
               )}
             </div>
 
-            <div className="bg-slate-950/50 p-4 rounded-xl border border-slate-800">
-              <h3 className="text-sm font-semibold text-slate-400 mb-1">Corrected Sentence:</h3>
-              <p className="text-lg font-medium text-slate-100">{result.correctedSentence}</p>
+            <div className="bg-primary-soft p-4 rounded-xl border border-primary/10">
+              <h3 className="text-sm font-semibold text-primary mb-1">Corrected Sentence:</h3>
+              <p className="text-lg font-medium text-foreground">{result.correctedSentence}</p>
             </div>
 
             <Button
               variant="ghost"
-              className="w-full justify-between"
+              className="w-full justify-between min-h-[44px]"
               onClick={() => setShowDetails(!showDetails)}
               aria-expanded={showDetails}
             >
@@ -161,39 +165,39 @@ export default function GrammarChecker() {
                 >
                   {result.mistakes?.length > 0 && (
                     <div>
-                      <h4 className="text-sm font-semibold text-slate-400 mb-1">Mistakes:</h4>
-                      <ul className="list-disc list-inside text-sm text-slate-300">
+                      <h4 className="text-sm font-semibold text-muted mb-1">Mistakes:</h4>
+                      <ul className="list-disc list-inside text-sm text-foreground">
                         {result.mistakes.map((m, i) => <li key={i}>{m}</li>)}
                       </ul>
                     </div>
                   )}
 
                   <div>
-                    <h4 className="text-sm font-semibold text-slate-400 mb-1">Explanation:</h4>
-                    <p className="text-sm text-slate-300">{result.explanation}</p>
+                    <h4 className="text-sm font-semibold text-muted mb-1">Explanation:</h4>
+                    <p className="text-sm text-foreground">{result.explanation}</p>
                   </div>
 
                   {result.rule && (
                     <div>
-                      <h4 className="text-sm font-semibold text-slate-400 mb-1">Rule:</h4>
-                      <p className="text-sm text-slate-300">{result.rule}</p>
+                      <h4 className="text-sm font-semibold text-muted mb-1">Rule:</h4>
+                      <p className="text-sm text-foreground">{result.rule}</p>
                     </div>
                   )}
 
                   {(result.similarExamples?.length ?? 0) > 0 && (
                     <div>
-                      <h4 className="text-sm font-semibold text-slate-400 mb-1">Examples:</h4>
-                      <ul className="list-disc list-inside text-sm text-slate-300">
+                      <h4 className="text-sm font-semibold text-muted mb-1">Examples:</h4>
+                      <ul className="list-disc list-inside text-sm text-foreground">
                         {result.similarExamples!.map((ex, i) => <li key={i}>{ex}</li>)}
                       </ul>
                     </div>
                   )}
 
                   {result.practiceQuestion && (
-                    <div className="bg-purple-900/20 border border-purple-500/20 p-3 rounded-lg mt-2">
-                      <h4 className="text-sm font-semibold text-purple-300 mb-1">Practice:</h4>
-                      <p className="text-sm text-slate-200">{result.practiceQuestion}</p>
-                      <p className="text-xs text-slate-400 mt-2">Answer: {result.practiceAnswer}</p>
+                    <div className="bg-sidebar border border-border p-3 rounded-lg mt-2">
+                      <h4 className="text-sm font-semibold text-primary mb-1">Practice:</h4>
+                      <p className="text-sm text-foreground">{result.practiceQuestion}</p>
+                      <p className="text-xs text-muted mt-2">Answer: {result.practiceAnswer}</p>
                     </div>
                   )}
                 </motion.div>
