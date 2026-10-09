@@ -85,7 +85,7 @@ export default function GrammarChecker() {
         <div className="animate-pulse h-32 bg-sidebar rounded-xl"></div>
       ) : (!userId || sessionExpired) ? (
         <div className="bg-surface border border-border p-6 rounded-xl shadow-sm text-center mb-6">
-          <h2 className="text-xl font-bold text-foreground mb-2">Lexo</h2>
+          <h2 className="text-xl font-bold text-foreground mb-2">Lexo AI</h2>
           <p className="text-muted mb-6">Write and speak English with confidence.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center text-sm text-foreground mb-6">
             <div className="flex items-center gap-2 justify-center"><span className="text-accent">✓</span> Instant corrections</div>

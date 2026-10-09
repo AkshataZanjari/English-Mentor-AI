@@ -3,7 +3,7 @@ import { APP_NAME, TAGLINE, getPageTitle } from "../lib/brand";
 
 describe("Brand Configuration", () => {
   it("has the correct APP_NAME", () => {
-    expect(APP_NAME).toBe("Lexo");
+    expect(APP_NAME).toBe("Lexo AI");
   });
 
   it("has the correct TAGLINE", () => {
@@ -11,7 +11,7 @@ describe("Brand Configuration", () => {
   });
 
   it("getPageTitle formats titles correctly", () => {
-    expect(getPageTitle("Home")).toBe("Home | Lexo");
-    expect(getPageTitle("")).toBe("Lexo");
+    expect(getPageTitle("Home")).toBe("Home | Lexo AI");
+    expect(getPageTitle("")).toBe("Lexo AI");
   });
 });

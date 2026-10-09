@@ -1,10 +1,10 @@
-# Lexo
+# Lexo AI
 
 Write and speak English with confidence.
 
 ## 1. Project overview
 
-Lexo is a full-stack educational tool designed to help users improve their English writing and speaking skills. Instead of just pointing out mistakes, the platform provides clear explanations, detailed grammar scoring, and tracks your improvement over time through a personalized dashboard. It is built for students, professionals, and language learners looking to perfect their everyday English.
+Lexo AI is a full-stack educational tool designed to help users improve their English writing and speaking skills. Instead of just pointing out mistakes, the platform provides clear explanations, detailed grammar scoring, and tracks your improvement over time through a personalized dashboard. It is built for students, professionals, and language learners looking to perfect their everyday English.
 
 ## 2. Key features
 
