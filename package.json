@@ -1,5 +1,5 @@
 {
-  "name": "english-mentor-ai",
+  "name": "lexo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -17,6 +17,7 @@
     "@prisma/client": "^5.20.0",
     "ai": "^7.0.87",
     "framer-motion": "^11.5.0",
+    "lucide-react": "^1.54.0",
     "next": "^16.2.10",
     "react": "^19.1.4",
     "react-dom": "^19.1.4",

@@ -1,10 +1,10 @@
-# English Mentor AI
+# Lexo
 
-An AI-powered English learning platform that analyzes grammar, improves writing, tracks learning progress, and provides personalized practice feedback.
+Write and speak English with confidence.
 
 ## 1. Project overview
 
-English Mentor AI is a full-stack educational tool designed to help users improve their English writing and speaking skills. Instead of just pointing out mistakes, the platform provides clear explanations, detailed grammar scoring, and tracks your improvement over time through a personalized dashboard. It is built for students, professionals, and language learners looking to perfect their everyday English.
+Lexo is a full-stack educational tool designed to help users improve their English writing and speaking skills. Instead of just pointing out mistakes, the platform provides clear explanations, detailed grammar scoring, and tracks your improvement over time through a personalized dashboard. It is built for students, professionals, and language learners looking to perfect their everyday English.
 
 ## 2. Key features
 
@@ -115,6 +115,9 @@ NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL=/
 ```text
 english-mentor-ai/
 ├── app/                  # Next.js App Router (pages, layouts, api routes)
+│   ├── api/              # API Routes (grammar, roleplay, etc.)
+│   ├── dashboard/        # Protected dashboard route
+│   └── practice/         # Practice tools (Rewrite, Smart Reply, Role-play)
 ├── components/           # Reusable React components (UI, charts, grammar tools)
 ├── eval/                 # Evaluation dataset and scripts for model accuracy (Grammar & Roleplay)
 ├── lib/                  # Utility functions and shared configuration (Prisma, Gemini, Rate Limiting, Sanitization)

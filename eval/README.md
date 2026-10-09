@@ -1,6 +1,6 @@
 # Evaluation Dataset
 
-This folder contains the evaluation dataset and scripts to test the accuracy of English Mentor AI's models.
+This folder contains the evaluation dataset and scripts to test the accuracy of Lexo's models.
 
 ## Dataset (`dataset.json`)
 Currently, this folder contains a small hand-written dataset focusing on:
