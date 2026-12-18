@@ -15,7 +15,7 @@ Lexo AI is a full-stack educational tool designed to help users improve their En
 
 ## 3. Live Demo
 
-`Live Demo:` _(Deploy to Vercel and add your URL here)_
+**Live Demo:** [Lexo AI](https://lexo-mentor.vercel.app/)
 
 ### Vercel Deployment Notes
 To deploy this project:
