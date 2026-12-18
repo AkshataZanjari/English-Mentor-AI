@@ -13,13 +13,7 @@ Lexo AI is a full-stack educational tool designed to help users improve their En
 - **Interactive Dashboard:** Visualizes persistent writing history, average score calculations, and daily learning streaks.
 - **Secure Authentication & Prompts:** User sessions and profiles powered by Clerk. Input sanitization and delimiters reduce prompt-injection risk.
 
-## 3. Screenshots
-
-| Home | Practice Studio | Dashboard |
-|:---:|:---:|:---:|
-| <img src="./docs/screenshots/home.png" width="250"/> | <img src="./docs/screenshots/practice-studio.png" width="250"/> | <img src="./docs/screenshots/dashboard.png" width="250"/> |
-
-## 4. Live Demo
+## 3. Live Demo
 
 `Live Demo:` _(Deploy to Vercel and add your URL here)_
 
