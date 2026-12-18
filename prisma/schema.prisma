@@ -8,28 +8,80 @@ datasource db {
 }
 
 model User {
-  id          String   @id @default(uuid())
-  clerkId     String   @unique
-  name        String?
-  email       String?
-  timeZone    String?
-  streakCount    Int      @default(0)
-  longestStreak  Int      @default(0)
-  lastPracticeAt DateTime?
-  createdAt      DateTime @default(now())
-  history     GrammarCheckHistory[]
+  id               String                @id @default(uuid())
+  clerkId          String                @unique
+  name             String?
+  email            String?
+  timeZone         String?
+  streakCount      Int                   @default(0)
+  longestStreak    Int                   @default(0)
+  lastPracticeAt   DateTime?
+  createdAt        DateTime              @default(now())
+  history          GrammarCheckHistory[]
+  roleplaySessions RoleplaySession[]
+  practiceHistory  PracticeHistory[]
 }
 
 model GrammarCheckHistory {
-  id              String   @id @default(uuid())
-  userId          String
-  user            User     @relation(fields: [userId], references: [id])
-  originalText    String
-  correctedText   String
-  mistakes        Json
-  score           Int      @default(0)
+  id               String   @id @default(uuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  originalText     String
+  correctedText    String
+  mistakes         Json
+  score            Int      @default(0)
   scoreExplanation String?
-  createdAt       DateTime @default(now())
+  createdAt        DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
 }
+
+model RoleplaySession {
+  id            String            @id @default(uuid())
+  userId        String
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scenarioId    String
+  scenarioTitle String
+  title         String
+  messages      RoleplayMessage[]
+  report        Json?
+  toneScore     Int?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model RoleplayMessage {
+  id                 String          @id @default(uuid())
+  sessionId          String
+  session            RoleplaySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role               String
+  text               String
+  correction         String?
+  naturalAlternative String?
+  feedback           String?
+  createdAt          DateTime        @default(now())
+
+  @@index([sessionId])
+  @@index([createdAt])
+}
+
+model PracticeHistory {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type       String   // "rewrite" | "reply"
+  inputText  String
+  outputData Json
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
+}
+
 
 

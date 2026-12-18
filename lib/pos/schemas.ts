@@ -21,6 +21,7 @@ export const roleplayBodySchema = z.object({
       text: z.string().max(1000, "Message too long"),
     })
   ).max(30, "Too many messages"),
+  sessionId: z.string().optional(),
 });
 
 export const scenarioTurnSchema = z.object({

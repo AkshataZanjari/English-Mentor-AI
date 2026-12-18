@@ -28,11 +28,19 @@ export function UserSync() {
           if (res.ok) {
             setSyncedUserId(userId || null);
           } else {
-            console.error("Failed to sync user: status", res.status);
+            if (syncAttempts.current >= 3) {
+              console.error("Failed to sync user: status", res.status);
+            } else {
+              console.warn(`User sync pending (attempt ${syncAttempts.current}/3), retrying in 2s...`);
+            }
             setTimeout(attemptSync, 2000);
           }
         } catch (err) {
-          console.error("Failed to sync user:", err);
+          if (syncAttempts.current >= 3) {
+            console.error("Failed to sync user:", err);
+          } else {
+            console.warn(`User sync pending (attempt ${syncAttempts.current}/3), retrying in 2s...`, err);
+          }
           setTimeout(attemptSync, 2000);
         }
       };
